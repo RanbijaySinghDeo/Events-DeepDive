@@ -5,7 +5,7 @@ on:
     types:
         - opened
         - closed
-  dispatch_workflow:
+  workflow_dispatch:
 
 jobs:
   test:
