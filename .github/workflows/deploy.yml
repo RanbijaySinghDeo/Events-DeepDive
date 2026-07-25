@@ -21,7 +21,7 @@ jobs:
       - name: Run Unit Tests
         run: |
           xcodebuild test \
-            -scheme GitHubActionsBootcamp \
+            -scheme Events-DeepDive \
             -destination 'platform=iOS Simulator,name=iPhone 17' \
             CODE_SIGNING_ALLOWED=NO
   deploy:
