@@ -6,7 +6,9 @@ on:
         - opened
         - closed
   workflow_dispatch:
-
+  push:
+    branches:
+        - dev
 jobs:
   test:
     runs-on: macos-latest
