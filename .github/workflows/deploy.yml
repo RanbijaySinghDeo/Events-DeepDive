@@ -5,8 +5,10 @@ on:
     types:
         - opened
         - closed
-  dispatch_workflow:
-
+  workflow_dispatch:
+  push:
+    branches:
+        - dev
 jobs:
   test:
     runs-on: macos-latest
@@ -21,7 +23,7 @@ jobs:
       - name: Run Unit Tests
         run: |
           xcodebuild test \
-            -scheme GitHubActionsBootcamp \
+            -scheme Events-DeepDive \
             -destination 'platform=iOS Simulator,name=iPhone 17' \
             CODE_SIGNING_ALLOWED=NO
   deploy:
