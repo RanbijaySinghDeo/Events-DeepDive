@@ -1,0 +1,39 @@
+name: Matrix Reusable Workflow Demo
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        simulator: ["iPhone 16", "iPhone 17"]
+        configuration: ["Debug", "Release"]
+
+        exclude:
+          - simulator: "iPhone 17"
+            configuration: "Release"
+
+        include:
+          - simulator: "iPhone 16"
+            configuration: "Release"
+            test-type: "Full Test"
+
+          - simulator: "iPhone 17"
+            configuration: "Debug"
+            test-type: "Quick Test"
+
+    uses: ./.github/workflows/reusable-test.yml
+
+    with:
+      simulator: ${{ matrix.simulator }}
+      configuration: ${{ matrix.configuration }}
+
+  show-result:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show Result
+        run: echo "Test result: ${{ needs.test.outputs.test-result }}"

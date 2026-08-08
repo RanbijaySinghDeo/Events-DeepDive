@@ -1,0 +1,31 @@
+name: Continue On Error Demo
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+
+  test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Start
+        run: echo "Starting test job"
+
+      - name: Intentional Failure
+        continue-on-error: true
+        run: |
+          echo "This step will fail"
+          exit 1
+
+      - name: Continue After Failure
+        run: echo "This step still runs because of continue-on-error"
+
+  deploy:
+    needs: test
+    runs-on: macos-latest
+
+    steps:
+      - name: Deploy
+        run: echo "Deploy job is running"
